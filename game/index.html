@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gobble Run 3D — The Great Thanksgiving Escape</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game-canvas"></canvas>
+
+  <!-- In-run HUD -->
+  <div id="hud" class="hidden">
+    <div id="hud-left">
+      <div id="hud-score">0</div>
+      <div id="hud-distance">0 m</div>
+    </div>
+    <div id="hud-right">
+      <div id="hud-hearts" aria-label="lives"></div>
+      <div id="hud-corn">🌽 <span id="hud-corn-count">0</span></div>
+    </div>
+    <div id="farmer-meter" title="How close Farmer Bramble is">
+      <span id="farmer-meter-label">🧑‍🌾 FARMER!</span>
+      <div id="farmer-meter-track"><div id="farmer-meter-fill"></div></div>
+    </div>
+    <div id="stage-banner" class="hidden"></div>
+    <div id="spotted" class="hidden">SPOTTED!</div>
+    <div id="toast" class="hidden"></div>
+    <button id="pause-button" type="button">II</button>
+    <button id="mute-button" type="button">♪</button>
+  </div>
+
+  <!-- Title screen -->
+  <div id="title-screen" class="screen">
+    <h1 id="game-title">GOBBLE RUN <span>3D</span></h1>
+    <p id="game-subtitle">The Great Thanksgiving Escape</p>
+    <p id="title-story">Tom the turkey is NOT on the menu. Outrun Farmer Bramble,
+      dodge the ovens and the carving knives, and reach the Freedom Gate at 2,000 m!</p>
+    <button id="start-button" type="button">▶&ensp;RUN, TURKEY, RUN!</button>
+    <p id="title-controls">◀ ▶ change lane &ensp;•&ensp; ▲ / SPACE jump &ensp;•&ensp; ▼ duck &amp; hide<br>
+      Duck behind hay bales to break the farmer's line of sight. Grab corn for a speed burst.</p>
+    <p id="title-best"></p>
+  </div>
+
+  <!-- End screen -->
+  <div id="end-screen" class="screen hidden">
+    <h1 id="end-title">CAUGHT!</h1>
+    <p id="end-story"></p>
+    <div id="end-stats"></div>
+    <button id="restart-button" type="button">↻&ensp;RUN AGAIN (R)</button>
+  </div>
+
+  <!-- Pause veil -->
+  <div id="pause-screen" class="screen hidden">
+    <h1>PAUSED</h1>
+    <p>Press P or tap II to keep running.</p>
+  </div>
+
+  <div id="flash"></div>
+</div>
+<script src="vendor/three.min.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

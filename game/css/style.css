@@ -1,0 +1,117 @@
+/* Gobble Run 3D — autumn UI: harvest gold, cranberry, cream, bark brown. */
+:root {
+  --cream: #fff3d6;
+  --gold: #f5a623;
+  --amber: #e07b24;
+  --cranberry: #b3312c;
+  --bark: #4a2c14;
+  --sage: #7d8c4f;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; background: #2b1608; }
+body {
+  font-family: "Trebuchet MS", "Segoe UI", Verdana, sans-serif;
+  color: var(--cream);
+  user-select: none;
+  -webkit-user-select: none;
+}
+#stage { position: fixed; inset: 0; }
+#game-canvas { display: block; width: 100%; height: 100%; }
+.hidden { display: none !important; }
+
+/* ---------- HUD ---------- */
+#hud { position: absolute; inset: 0; pointer-events: none; }
+#hud-left { position: absolute; top: 14px; left: 18px; text-shadow: 0 2px 0 rgba(74,44,20,.55); }
+#hud-score { font-size: 44px; font-weight: 900; letter-spacing: 1px; color: var(--cream); line-height: 1; }
+#hud-distance { font-size: 22px; font-weight: 700; color: var(--gold); }
+#hud-right { position: absolute; top: 14px; right: 18px; text-align: right; }
+#hud-hearts { font-size: 30px; letter-spacing: 3px; color: #ff5d47; text-shadow: 0 2px 0 rgba(74,44,20,.55); }
+#hud-corn { font-size: 24px; font-weight: 800; color: var(--gold); text-shadow: 0 2px 0 rgba(74,44,20,.55); }
+#farmer-meter {
+  position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%);
+  width: min(430px, 60vw); text-align: center;
+}
+#farmer-meter-label {
+  font-size: 19px; font-weight: 900; letter-spacing: 1px; color: #ffb3a0;
+  text-shadow: 0 2px 0 rgba(74,44,20,.6);
+}
+#farmer-meter-track {
+  height: 16px; margin-top: 4px; border: 3px solid rgba(255,243,214,.85);
+  border-radius: 10px; background: rgba(43,22,8,.45); overflow: hidden;
+}
+#farmer-meter-fill {
+  height: 100%; width: 20%;
+  background: linear-gradient(90deg, var(--gold), var(--amber), var(--cranberry));
+  transition: width .18s ease-out;
+}
+#stage-banner {
+  position: absolute; top: 22%; left: 50%; transform: translateX(-50%);
+  font-size: 46px; font-weight: 900; letter-spacing: 2px; color: var(--cream);
+  text-shadow: 0 3px 0 var(--cranberry), 0 6px 18px rgba(0,0,0,.45);
+  white-space: nowrap;
+}
+#spotted {
+  position: absolute; top: 15%; left: 50%; transform: translateX(-50%) rotate(-3deg);
+  font-size: 40px; font-weight: 900; color: #ffdf6b;
+  text-shadow: 0 3px 0 var(--cranberry), 0 6px 14px rgba(0,0,0,.5);
+  animation: spotted-pulse .5s ease-in-out infinite alternate;
+}
+@keyframes spotted-pulse { from { scale: 1; } to { scale: 1.12; } }
+#toast {
+  position: absolute; top: 34%; left: 50%; transform: translateX(-50%);
+  font-size: 30px; font-weight: 900; color: var(--gold);
+  text-shadow: 0 2px 0 rgba(74,44,20,.7); white-space: nowrap;
+}
+#pause-button, #mute-button {
+  position: absolute; top: 86px; pointer-events: auto;
+  width: 42px; height: 42px; border-radius: 50%;
+  border: 3px solid rgba(255,243,214,.8); background: rgba(74,44,20,.55);
+  color: var(--cream); font-size: 18px; font-weight: 900; cursor: pointer;
+}
+#pause-button { right: 18px; }
+#mute-button { right: 70px; }
+#flash {
+  position: absolute; inset: 0; pointer-events: none; opacity: 0;
+  background: radial-gradient(ellipse at center, transparent 40%, rgba(179,49,44,.55) 100%);
+}
+
+/* ---------- Screens ---------- */
+.screen {
+  position: absolute; inset: 0; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; text-align: center;
+  padding: 24px; background: linear-gradient(180deg, rgba(43,22,8,.18), rgba(43,22,8,.55));
+}
+#game-title {
+  font-size: clamp(52px, 9vw, 96px); font-weight: 900; letter-spacing: 2px;
+  color: var(--cream);
+  text-shadow: 0 4px 0 var(--amber), 0 8px 0 var(--cranberry), 0 14px 30px rgba(0,0,0,.5);
+  transform: rotate(-2deg);
+}
+#game-title span { color: var(--gold); }
+#game-subtitle {
+  font-size: clamp(22px, 3.4vw, 34px); font-weight: 800; color: var(--gold);
+  text-shadow: 0 2px 0 rgba(74,44,20,.7); margin-top: 6px; letter-spacing: 3px;
+}
+#title-story {
+  max-width: 620px; margin-top: 20px; font-size: 19px; line-height: 1.45;
+  font-weight: 600; text-shadow: 0 2px 6px rgba(0,0,0,.6);
+}
+#start-button, #restart-button {
+  margin-top: 26px; pointer-events: auto; cursor: pointer;
+  font: inherit; font-size: 26px; font-weight: 900; letter-spacing: 1px;
+  color: #fff8e7; background: linear-gradient(180deg, var(--amber), var(--cranberry));
+  border: 4px solid var(--cream); border-radius: 999px; padding: 14px 38px;
+  box-shadow: 0 8px 0 rgba(74,44,20,.65), 0 16px 30px rgba(0,0,0,.4);
+}
+#start-button:hover, #restart-button:hover { filter: brightness(1.1); }
+#start-button:active, #restart-button:active { transform: translateY(4px); }
+#title-controls { margin-top: 22px; font-size: 16px; font-weight: 700; line-height: 1.6; text-shadow: 0 2px 5px rgba(0,0,0,.65); }
+#title-best { margin-top: 8px; font-size: 16px; font-weight: 800; color: var(--gold); text-shadow: 0 2px 5px rgba(0,0,0,.65); }
+#end-screen h1 {
+  font-size: clamp(48px, 8vw, 84px); font-weight: 900; letter-spacing: 2px;
+  text-shadow: 0 4px 0 var(--amber), 0 10px 26px rgba(0,0,0,.55); transform: rotate(-2deg);
+}
+#end-story { margin-top: 14px; font-size: 21px; font-weight: 700; max-width: 560px; line-height: 1.45; text-shadow: 0 2px 6px rgba(0,0,0,.6); }
+#end-stats { margin-top: 16px; font-size: 24px; font-weight: 900; color: var(--gold); line-height: 1.5; text-shadow: 0 2px 5px rgba(0,0,0,.65); }
+#pause-screen h1 { font-size: 56px; font-weight: 900; letter-spacing: 3px; text-shadow: 0 4px 0 var(--amber); }
+#pause-screen p { margin-top: 10px; font-size: 19px; font-weight: 700; }
